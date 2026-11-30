@@ -1,0 +1,254 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+body{
+    background: #8e9eab;
+    background: -webkit-linear-gradient(to right, #eef2f3, #8e9eab);
+    background: linear-gradient(to right, #eef2f3, #8e9eab);
+    overflow-x: hidden;
+}
+
+p{
+    color: #555;
+}
+
+.firstColor{
+    color: $firstColor;
+}
+
+.secondColor{
+    color: $secondColor;
+}
+
+.title{
+    position: relative;
+    width: fit-content;
+    margin: auto;
+
+    &::after{
+        @include createEle(30%, 4px);
+        background-color: $secondColor;
+        @include position($l: 50%, $b: -20%);
+        transform: translateX(-50%);
+        border-radius: 5px;
+        transition-duration: 0.5s;
+    }
+
+}
+
+section:not(#Languages_Sectors){
+    &:hover{
+        .title::after{
+            width: 80%;
+        }
+    }
+}
+
+#Languages_Sectors{
+    .part1{
+        &:hover{
+        .title::after{
+            width: 80%;
+        }
+    }
+    .title::after{
+        background-color: #fff;
+    }
+    }
+    .part2{
+        &:hover{
+        .title::after{
+            width: 80%;
+        }
+    }
+    }
+    
+}
+
+.popup{
+    display: none;
+    @include position($p: fixed, $t: 0, $l: 0, $z: 1000);
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    @include distance(100%, 100%);
+    .box{
+        background-color: #fff;
+        width: 75%;
+        margin: 50px auto;
+        border-radius: 10px;
+
+        .head{
+            position: relative;
+            border-bottom: 1px solid #000;
+            i{
+                @include position($t: 15px, $r: 15px);
+                font-size: 12px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+        }
+        .body{
+            section{
+                ol{
+                    li{
+                        &::marker{
+                        color: $secondColor;
+                        font-weight: bold;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &[data-popup-name="sectors"]{
+        .item{
+            background-color: #ebfbee;
+            border-radius: 10px;
+            padding: 10px;
+            img{
+                width: 70px;
+            }
+            p{
+                background-color: #dfeee2;
+                color: #000;
+                font-size: 13px;
+            }
+        }
+    }
+
+    &[data-popup-name="languages"]{
+        overflow-x: hidden;
+        .box{
+            border-radius: 5px 0px 0px 5px;
+            margin: auto;
+            @include position($t: 0, $r: 0);
+            @include distance(40%);
+            @include respond(350){
+            @include distance(70%);
+            }
+            @include respond(650){
+            @include distance(50%);
+            }
+            @include respond(1050){
+            @include distance(40%);
+            }
+            transform: translateX(100%);
+            transition-duration: 0.5s;
+
+            >i{
+                @include position($t: 20px, $r: 20px);
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .section:nth-last-of-type(odd){
+                h4{
+                    color: $firstColor;
+                    position: relative;
+                    &::after{
+                        @include createEle(80px, 3px);
+                        background-color: $firstColor;
+                        @include position($b:-5px, $l: 0);
+                        border-radius: 5px;
+                    }
+                }
+                i{
+                    color: $firstColor;
+                }
+            }
+            .section:nth-last-of-type(even){
+                h4{
+                    color: $secondColor;
+                    position: relative;
+                    &::after{
+                        @include createEle(80px, 3px);
+                        background-color: $secondColor;
+                        @include position($b:-5px, $l: 0);
+                        border-radius: 5px;
+                    }
+                }
+                i{
+                    color: $secondColor;
+                }
+            }
+            &.show{
+            transform: translateX(0%);
+            }
+        }
+    }
+}
+
+.popup[data-popup-name="video"]{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    @include position($p: fixed, $t: 0, $l: 0, $z: 1000);
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    width: 100%;
+    .card{
+        border-radius: 20px;
+        background-color: transparent;
+        iframe{
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 400px;
+            @include respond(350){
+                max-width: 300px;
+                max-height: 200px;
+            }
+            @include respond(450){
+                max-width: 400px;
+                max-height: 220px;
+            }
+            @include respond(650){
+                max-width: 550px;
+                max-height: 250px;
+            }
+            @include respond(850){
+                max-width: 600px;
+                max-height: 300px;
+            }
+            @include respond(1050){
+                max-width: 650px;
+                max-height: 350px;
+            }
+        }
+    }
+}
+
+footer{
+        background-color: rgb(51, 51, 51);
+}
+
+#toTopBtn{
+    @include position($p: fixed, $r: 0, $t: 50%);
+    transform: translate(100%, -50%);
+    background-color: $firstColor;
+    color: #fff;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    padding: 10px;
+    cursor: pointer;
+    @include flex();
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+    gap: 12px;
+    transition: transform 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
+
+    &.show{
+        transform: translate(60px, -50%);
+        visibility: visible;
+    }
+
+    &:hover{
+        transform: translate(0, -50%);
+        background-color: $firstColor;
+    }
+    
+}

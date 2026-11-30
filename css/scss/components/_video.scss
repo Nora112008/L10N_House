@@ -1,0 +1,47 @@
+@use "../abstracts/" as *;
+
+#Video{
+    @include flex();
+    position: relative;
+    background-image: url("../image/video-bg.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    height: 300px;
+    &::before{
+        @include createEle();
+        @include position($t: 0, $l: 0);
+        background: radial-gradient(#68b703, #305d00);
+        opacity: 0.8;
+    }
+    .container{
+        @include flex();
+        flex-direction: column;
+        .title{
+        position: relative;
+        h2{
+            color: #fff;
+            font-size: 40px;
+        }
+        &::after{
+            background-color: #fff;
+        }
+    }
+    button{
+        position: relative;
+        background-color: transparent;
+        border: none;
+        width: fit-content;
+        i{
+            font-size: 70px;
+            color: #fff;
+            cursor: pointer;
+            transition-duration: 0.5s;
+            &:hover {
+                transform: scale(1.2);
+            }
+        }
+    }
+    }
+}

@@ -1,0 +1,54 @@
+@use "./../abstracts/" as *;
+
+#Languages_Sectors{
+    .part1{
+        background-image: url("../image/youth.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 300px;
+        position: relative;
+        @include flex();
+
+        &::before{
+            @include createEle();
+            background-image: radial-gradient(#68b703, #305d00);
+            @include position($t: 0, $l:  0);
+            opacity: 0.8;
+        }
+        .container{
+            position: relative;
+            }
+            .buttons{
+                width: fit-content;
+                margin: auto;
+                button{
+                    background-color: #fff;
+                    color: $secondColor;
+                    padding: 10px 20px;
+                    border-radius: 15px;
+                    font-weight: 500;
+                    transition: 0.5s;
+                    &:hover{
+                        transform: translateY(-10px);
+                    }
+                }
+            }
+        }
+        
+        .part2{
+            img{
+                width: 75%;
+                margin: auto;
+            }
+            .owl-theme .owl-dots .owl-dot span {
+                background: #faa788;
+            }
+            .owl-theme .owl-dots .owl-dot.active span{
+                background: $secondColor;
+            }
+        }
+    }
+
+

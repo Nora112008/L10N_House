@@ -1,0 +1,86 @@
+@use "./../abstracts/" as *;
+
+nav.navbar{
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition-duration: 0.5s;
+
+    .navbar-brand{
+        width: 12%;
+        transition-duration: 0.5s;
+        @include respond(350){
+            width: 25%;
+        }
+        @include respond(650){
+            width: 20%;
+        }
+        @include respond(1050){
+            width: 12%;
+        }
+    }
+
+    .nav-link{
+        color: $firstColor;
+        font-weight: 600;
+        position: relative;
+        padding: 0px;
+        &.active{
+        color: $firstColor;
+        }
+
+        &::after{
+            @include createEle($w: 0%, $h: 2px);
+            background-color: $secondColor;
+            transform: translateY(5px) translateX(-50%);
+            transition-duration: .5s;
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+        }
+        &:hover::after,
+        &.active::after{
+                width: 100%;
+            }
+    }
+
+    &.scrolled{
+        background-color: #fff;
+        .navbar-brand{
+        width: 8%;
+        @include respond(350){
+            width: 30%;
+        }
+        @include respond(450){
+            width: 20%;
+        }
+        @include respond(650){
+            width: 15%;
+        }
+        
+    }
+    }
+
+    .navbar-collapse{
+        @include respond(350){
+            background-color: #333;
+            margin-top: 15px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        @include respond(1050){
+            background-color: transparent;
+            margin-top: 15px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        ul{
+            @include respond(350){
+                row-gap: 20px;
+                padding: 10px;
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+@use "./../abstracts/" as *;
+
+#Why_Us{
+    padding: 15px 0px;
+    
+        .item{
+            margin: auto;
+            @include distance(350px, 450px);
+            background-color: $secondColor;
+            border-radius: 10px;
+
+            @include respond(350){
+            @include distance(280px, 450px);
+            }
+
+            @include respond(650){
+                width: 350px;
+                margin: auto;
+            }
+            @include respond(850){
+                width: 320px;
+                margin: auto;
+            }
+            @include respond(1050){
+                width: 300px;
+                margin: auto;
+            }
+            .box{
+                border-radius: 10px;
+                @include distance(100%, 100%);
+                background-position: center;
+                background-size: cover;
+                position: relative;
+                @include flex(flex-end, flex-start, column);
+                transition-duration: 0.5s;
+                
+                
+                &::before{
+                    background: linear-gradient(0deg, #1e2022 0%, transparent 75%);
+                    @include createEle(100%, 100%);
+                    border-radius: 10px;
+                    @include position($t: 0,$l: 0);
+                }
+                
+                .content{
+                    position: relative;
+                }
+                &.part1{
+                    background-image: url("../image/best.jpg");
+                }
+                &.part2{
+                    background-image: url("../image/solutions.jpg");
+                }
+                &.part3{
+                    background-image: url("../image/teamwork.jpg");
+                }
+            }
+
+            &:hover{
+                .box{
+                    transform: translate(-10px, 10px);
+                }
+            }
+        }
+    
+}
