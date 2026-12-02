@@ -39,10 +39,16 @@ p {
   transition-duration: 0.5s;
 }
 
+section:not(#Languages_Sectors) {
+  overflow-x: hidden;
+}
 section:not(#Languages_Sectors):hover .title::after {
   width: 80%;
 }
 
+#Languages_Sectors {
+  overflow-x: hidden;
+}
 #Languages_Sectors .part1:hover .title::after {
   width: 80%;
 }
