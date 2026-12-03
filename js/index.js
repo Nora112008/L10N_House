@@ -179,3 +179,14 @@ toTopBtn.addEventListener("click", () => {
     behavior: "smooth"
   });
 });
+
+
+
+window.addEventListener("DOMContentLoaded", function(){
+let loadingPage = document.querySelector(".loadingPage");
+    loadingPage.classList.add("hide");
+
+    setTimeout(function(){
+        loadingPage.classList.add("d-none");
+    },1000)
+});

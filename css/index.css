@@ -297,6 +297,48 @@ footer {
   background-color: #719F3D;
 }
 
+.loadingPage {
+  background: #8e9eab;
+  background: -webkit-linear-gradient(to right, #eef2f3, #8e9eab);
+  background: linear-gradient(to right, #eef2f3, #8e9eab);
+  position: fixed;
+  top: 0;
+  bottom: initial;
+  right: initial;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  opacity: 1;
+  transition-duration: 10s;
+}
+.loadingPage.hide {
+  opacity: 0;
+}
+.loadingPage img {
+  width: 12%;
+  animation: pulse 1s linear infinite;
+}
+@media (max-width: 1300px) {
+  .loadingPage img {
+    width: 30%;
+  }
+}
+@media (min-width: 577px) and (max-width: 1300px) {
+  .loadingPage img {
+    width: 20%;
+  }
+}
+@media (min-width: 992px) and (max-width: 1300px) {
+  .loadingPage img {
+    width: 15%;
+  }
+}
+
 @keyframes animate1 {
   0% {
     opacity: 0;
@@ -528,7 +570,7 @@ nav.navbar.scrolled .navbar-brand {
 }
 @media (min-width: 577px) and (max-width: 1300px) {
   #Home .part2 img {
-    width: 320px;
+    width: 280px;
   }
 }
 #Home #HeadLine {
